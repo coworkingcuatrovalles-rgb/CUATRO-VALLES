@@ -1,142 +1,460 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Guía del Huésped · Rutas y Restaurantes</title>
-  <style>
-    :root { --primary:#121e42; --teal:#0c6f86; --green:#2e7d4f; --bg:#f3f6fb; --card:#fff; --text:#1e293b; --muted:#526075; --border:#d8e2ec; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:"Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
-    header { background:linear-gradient(135deg,var(--primary),var(--teal)); color:#fff; padding:26px 16px; text-align:center; }
-    header h1 { margin:0 0 6px; font-size:1.5rem; }
-    header p { margin:0 0 16px; color:#dbeafe; font-size:0.95rem; }
-    .acciones { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 16px; border-radius:10px; text-decoration:none; font-weight:600; font-size:0.95rem; border:none; cursor:pointer; }
-    .btn-wa { background:var(--green); color:#fff; }
-    .btn-maps { background:rgba(255,255,255,0.16); color:#fff; border:1px solid rgba(255,255,255,0.45); }
-    main { max-width:740px; margin:0 auto; padding:18px 14px 40px; }
-    .filtros { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
-    .filtro { min-height:40px; padding:8px 15px; border-radius:999px; border:1px solid var(--border); background:#fff; color:var(--primary); font-weight:600; cursor:pointer; }
-    .filtro.activo { background:var(--teal); color:#fff; border-color:var(--teal); }
-    .lista { display:grid; gap:14px; }
-    .tarjeta { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; box-shadow:0 2px 8px rgba(18,30,66,0.05); }
-    .meta { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:0.82rem; color:var(--teal); font-weight:700; margin-bottom:6px; }
-    .tarjeta h2 { margin:0 0 6px; font-size:1.12rem; color:var(--primary); }
-    .tarjeta p { margin:0 0 12px; color:var(--muted); font-size:0.95rem; }
-    .btn-ruta { background:#eaf5f8; color:var(--teal); min-height:40px; padding:8px 14px; font-size:0.9rem; }
-    .info { margin-top:22px; background:#fff; border-left:5px solid var(--teal); border-radius:10px; padding:14px 16px; font-size:0.93rem; }
-    footer { text-align:center; padding:18px; color:var(--muted); font-size:0.82rem; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descubre Cuatro Valles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercana y serena, como un guía de montaña que conoce cada pueblo.
+   IDEA: guía de bolsillo del viajero, con fichas por comarca, señalética de sendero y un mapa plegable.
+   PICTURE: paisaje en capas en portada, mapa esquemático interactivo del territorio y foto por pestaña.
+   COLOUR and TYPE: variables --brand* listas para los colores corporativos del logo. Fraunces títulos, Figtree texto.
+   LAYOUT: app móvil: barra superior con logo e idioma, vistas por hash, navegación inferior de 5 pestañas, columna de 720px. */
+:root{color-scheme:light dark;
+--brand:#1f1a17;--brand2:#00a3dc;--accent:#f8c300;--blue:#00a3dc;--lgreen:#668c34;--grey:#aaa9a9;
+--bg:light-dark(#f7f7f5,#141210);--card:light-dark(#ffffff,#1f1c19);--ink:light-dark(#1f1a17,#efece8);--soft:light-dark(#5c5853,#b3ada6);
+--line:light-dark(#e3e1dd,#33302c);--green:light-dark(#4f6e27,#9cc865);--map:light-dark(#f1f4ee,#191a16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0}
+a{color:var(--green)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.app{max-width:720px;margin:0 auto;padding-bottom:96px;min-height:100vh}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--brand);color:#fff;min-height:68px;border-bottom:4px solid transparent;border-image:linear-gradient(90deg,#00a3dc 0 25%,#668c34 25% 50%,#f8c300 50% 75%,#aaa9a9 75%) 1}
+.top .back{width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font-size:22px;display:none;flex:none}
+.top.sub .back{display:block}
+.logo{flex:none;width:52px;height:52px;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain;padding:3px}
+.logo svg{width:34px;height:34px}
+.brand{flex:1;font-family:Fraunces,serif;font-weight:700;font-size:19px;line-height:1.15}
+.brand small{display:block;font:500 13px Figtree,sans-serif;opacity:.85}
+.lang{flex:none;display:flex;background:rgba(255,255,255,.14);border-radius:12px;padding:3px}
+.lang button{border:0;background:none;color:#fff;font-weight:700;font-size:14px;min-width:42px;height:38px;border-radius:9px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--brand)}
+.hero{position:relative;background:var(--brand);color:#fff;overflow:hidden}
+.hero svg,.hero img{display:block;width:100%;height:auto;aspect-ratio:12/7;object-fit:cover}
+.hero .txt{position:absolute;left:20px;right:20px;top:22px;text-shadow:0 1px 8px rgba(0,0,0,.45);pointer-events:none;z-index:2}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.car::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;position:relative;border:0;padding:0;background:none;color:#fff;cursor:pointer;display:block}
+.slide img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,0) 45%,rgba(0,0,0,.55))}
+.slide span{position:absolute;left:20px;bottom:40px;z-index:1;font:700 18px Fraunces,serif;text-shadow:0 1px 6px #000;text-align:left}
+.slide small{display:block;font:500 13px Figtree,sans-serif}
+.cnav{position:absolute;top:62%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#1f1a17;font-size:22px;font-weight:700}
+.cnav.p{left:10px}.cnav.n{right:10px}
+.dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px;z-index:3}
+.dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.55)}
+.dots button[aria-current=true]{background:#f8c300;width:22px;border-radius:5px}
+.hero .credit{z-index:3;bottom:30px}
+@media(max-width:400px){.cnav{display:none}}
+.dishimg{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fffdf5;border-radius:16px 16px 0 0}
+.dishwrap{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:4px 0 12px;overflow:hidden}
+.dishwrap .dish{border:0;border-radius:0;margin:0}
+.dishwrap figcaption{font-size:13px;color:var(--soft);padding:0 16px 12px}
+.hero h1{font-size:clamp(32px,8vw,48px)}
+.hero p{margin:8px 0 0;max-width:30ch}
+.sec{padding:24px 16px 4px}
+.sec h2{font-size:26px;margin-bottom:6px}
+.lead{color:var(--soft);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vcard{position:relative;border:0;border-radius:18px;padding:14px;min-height:150px;text-align:left;color:var(--tx,#fff);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.vcard svg,.vcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vcard img+i{position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.6))}
+.vcard b{position:relative;font:700 20px Fraunces,serif}
+.vcard span{position:relative;font-size:13px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.fact b{display:block;font:700 clamp(22px,6vw,30px) Fraunces,serif;color:var(--green)}
+.fact span{font-size:13px;color:var(--soft)}
+.vhead{color:var(--tx,#fff);position:relative;overflow:hidden}
+.vhead svg{display:block;width:100%;height:auto}
+.vhead img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
+.vhead .shade,.hero .shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.05) 40%,rgba(0,0,0,.6))}
+.vhead .txt{text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.credit{position:absolute;right:8px;bottom:6px;font-size:11px;color:#fff;opacity:.85;text-shadow:0 1px 3px #000}
+.vhead .txt{position:absolute;left:20px;right:20px;bottom:18px}
+.vhead h1{font-size:clamp(32px,8vw,46px)}
+.vhead p{margin:4px 0 0;font-size:15px}
+.tabs{display:flex;gap:8px;padding:12px 16px 10px;overflow-x:auto;position:sticky;top:68px;background:var(--bg);z-index:4}
+.tab{flex:none;height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel{padding:8px 16px}
+.photo{margin:4px 0 14px;border-radius:16px;overflow:hidden;background:var(--line)}
+.photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.photo figcaption{font-size:13px;color:var(--soft);padding:6px 10px;background:var(--card)}
+.intro{font-size:17px;margin:6px 0 16px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.item h3{font:700 17px Figtree,sans-serif}
+.item p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:10px;background:light-dark(#eef3e6,#26301c);color:var(--green);margin:6px 6px 0 0;white-space:nowrap}
+.route{display:flex;gap:12px;align-items:flex-start}
+.mk{flex:none;width:30px;height:30px;border-radius:6px;background:#fff;border:1px solid var(--line);position:relative;margin-top:2px}
+.mk::before,.mk::after{content:"";position:absolute;left:5px;right:5px;height:6px;border-radius:1px}
+.mk::before{top:7px;background:#fff;box-shadow:inset 0 0 0 1px #ccc}.mk::after{top:15px;background:var(--accent)}
+.dish{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px}
+.dish .ic{flex:none;width:52px;height:52px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
+.search{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;padding:0 14px;margin-bottom:8px}
+.empty{color:var(--soft);text-align:center;padding:24px}
+.note{font-size:13px;color:var(--soft);margin:14px 0}
+.weblink{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:12px 16px;margin:6px 0 12px;border-radius:14px;background:light-dark(#e6f6fc,#0f2a35);color:light-dark(#00628a,#7fd0ee);font-weight:700;text-decoration:none;border:1px solid light-dark(#bfe6f5,#1d4656)}
+.weblink small{display:block;font-weight:500;font-size:13px;color:var(--soft)}
+.weblink::after{content:"↗";font-size:20px}
+.copy{margin-top:8px;height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.mapwrap{position:relative;background:var(--map);border:1px solid var(--line);border-radius:18px;overflow:hidden;touch-action:none}
+.mapwrap svg{display:block;width:100%;height:auto;aspect-ratio:1/1.05;cursor:grab}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;font-weight:700}
+.pin{cursor:pointer}
+.pin circle.h{fill:transparent}
+.pin.on .dot{stroke:var(--ink);stroke-width:3}
+.mlabel{font:700 13px Figtree,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--map);stroke-width:4px;pointer-events:none}
+.zlabel{font:700 15px Fraunces,serif;paint-order:stroke;stroke:var(--map);stroke-width:5px;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.legend button{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600}
+.legend i{width:12px;height:12px;border-radius:50%}
+.mcard{margin-top:10px}
+.mcard .go{margin-top:10px;height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--brand);color:#fff;font-weight:700}
+nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.bot div{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.bot a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;min-height:60px;text-decoration:none;color:var(--soft);font-size:13px;font-weight:600}
+nav.bot a svg{width:24px;height:24px}
+nav.bot a.on{color:var(--green)}
+.view{animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.view{animation:none}}
+@media(max-width:400px){.brand small{display:none}nav.bot a{font-size:12px}}
+</style>
 </head>
 <body>
-  <header>
-    <h1 id="titulo"></h1>
-    <p id="subtitulo"></p>
-    <div class="acciones">
-      <a id="btn-wa" class="btn btn-wa" target="_blank" rel="noopener">WhatsApp Recepción</a>
-      <a id="btn-maps" class="btn btn-maps" target="_blank" rel="noopener">Nuestra ubicación</a>
+<div class="app">
+  <header class="top" id="top">
+    <button class="back" id="back" aria-label="Volver">←</button>
+    <span class="logo" id="logo"></span>
+    <div class="brand" id="brand"></div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button data-lang="es" aria-pressed="true">ES</button><button data-lang="en" aria-pressed="false">EN</button>
     </div>
   </header>
+  <main id="main"></main>
+</div>
+<nav class="bot" id="nav"></nav>
 
-  <main>
-    <div class="filtros">
-      <button class="filtro activo" data-cat="todos">Todo</button>
-      <button class="filtro" data-cat="rutas">Rutas</button>
-      <button class="filtro" data-cat="comer">Dónde comer</button>
-      <button class="filtro" data-cat="ver">Imprescindibles</button>
-    </div>
-    <section id="lista" class="lista"></section>
-    <section class="info">
-      <strong>Información útil del alojamiento</strong><br>
-      <span id="wifi"></span><br>
-      Check-out: <strong>12:00 h</strong> · Urgencias 24 h: <strong>112</strong>
-    </section>
-  </main>
+<script>
+{
+/* ===== Imágenes: sustituir por las fotos y el logo de Cuatro Valles (ruta relativa o data:URI) ===== */
+const LOGO="img/logo.png";               /* p.ej. "img/logo.png" */
+const FOTOS={inicio:"img/las-verdes.jpg",laciana:"img/laciana.jpg",babia:{ver:"img/babia.jpg",rutas:"img/las-verdes.jpg",sabor:"img/babia.jpg",prot:"img/babia.jpg"},luna:"img/luna.jpg",omana:"img/omana.jpg",bernesga:"img/bernesga.jpg",torio:{ver:"img/torio.jpg",rutas:"img/hoces.jpg",sabor:"img/puente-torio.jpg",prot:"img/hoces.jpg"},cepeda:"img/cepeda.jpg"};              /* p.ej. {inicio:"img/portada.jpg", babia:{ver:"img/babia.jpg",rutas:"...",sabor:"...",prot:"..."}} */
 
-  <footer>Guía digital del huésped · Lista para código QR</footer>
+let L="es";
+try{L=localStorage.getItem("cv-lang")||"es"}catch(e){}
+const t=x=>Array.isArray(x)?x[L==="en"?1:0]:x;
 
-  <script>
-    // ===============================================================
-    // EDITA AQUÍ LOS DATOS DE TU NEGOCIO (solo cambia los textos)
-    // ===============================================================
-    const DATOS_NEGOCIO = {
-      nombre: "Guía del Huésped · Montaña de León",
-      subtitulo: "Nuestras rutas favoritas y sitios para comer cerca",
-      whatsapp: "34600000000", // 34 + tu número de 9 cifras sin espacios
-      mapsNegocio: "https://maps.google.com/?q=Leon,Espana",
-      wifi: "Red Wi-Fi: Invitados_CasaRural · Clave: Bienvenidos2026",
-      elementos: [
-        {
-          categoria: "rutas",
-          etiqueta: "Ruta fácil · 1 h 30 min",
-          titulo: "Senda del Hayedo y Mirador del Valle",
-          distancia: "A 10 min en coche",
-          descripcion: "Paseo circular muy bonito y apto para familias. Llevar agua y calzado cómodo.",
-          maps: "https://maps.google.com/?q=Hoces+de+Vegacervera+Leon"
-        },
-        {
-          categoria: "rutas",
-          etiqueta: "Ruta media · 3 h",
-          titulo: "Cañón y Puentes Históricos",
-          distancia: "A 18 min en coche",
-          descripcion: "Vistas espectaculares de la montaña leonesa. Ideal por la mañana.",
-          maps: "https://maps.google.com/?q=Valporquero+Leon"
-        },
-        {
-          categoria: "comer",
-          etiqueta: "Cocina casera",
-          titulo: "Mesón El Fogón de la Plaza",
-          distancia: "A 5 min a pie",
-          descripcion: "Cecina de León, croquetas caseras y cocido los fines de semana. Mejor reservar.",
-          maps: "https://maps.google.com/?q=Barrio+Humedo+Leon"
-        },
-        {
-          categoria: "comer",
-          etiqueta: "Tapas y vinos DO León",
-          titulo: "Taberna La Bodeguilla",
-          distancia: "A 8 min a pie",
-          descripcion: "Vinos Prieto Picudo y Mencía con tapa incluida. Opciones sin gluten.",
-          maps: "https://maps.google.com/?q=Leon+Espana"
-        },
-        {
-          categoria: "ver",
-          etiqueta: "Imprescindible",
-          titulo: "Casco Histórico y Mercado Local",
-          distancia: "A 12 min en coche",
-          descripcion: "Mercado tradicional los sábados con miel, quesos y embutidos artesanales.",
-          maps: "https://maps.google.com/?q=Catedral+de+Leon"
-        }
-      ]
-    };
+const UI={
+ sub:["Montaña occidental de León","Western mountains of León"],
+ nav:{inicio:["Inicio","Home"],valles:["Comarcas","Districts"],mapa:["Mapa","Map"],rutas:["Rutas","Trails"],info:["Info","Info"]},
+ heroT:["Descubre Cuatro Valles","Discover Cuatro Valles"],
+ heroP:["Siete comarcas de montaña en el noroeste de León, entre cumbres, ríos y pueblos con historia.","Seven mountain districts in north-west León, among peaks, rivers and historic villages."],
+ f1:["comarcas","districts"],f2:["municipios","municipalities"],f3:["comarcas en Reservas de la Biosfera","districts in Biosphere Reserves"],
+ pick:["Elige tu valle","Choose your valley"],pickP:["Toca una comarca para ver qué visitar, sus rutas y su plato típico.","Tap a district to see what to visit, its trails and its typical dish."],
+ natT:["Naturaleza protegida","Protected nature"],
+ natP:["Laciana, Babia, los valles de Omaña y Luna, el Alto Bernesga y Los Argüellos son Reserva de la Biosfera de la UNESCO. Babia y Luna forman además un Parque Natural. Aquí viven especies emblemáticas como el oso pardo y el urogallo cantábrico.","Laciana, Babia, the Omaña and Luna valleys, Alto Bernesga and Los Argüellos are UNESCO Biosphere Reserves. Babia and Luna also form a Natural Park. Iconic species such as the brown bear and the Cantabrian capercaillie live here."],
+ vallesT:["Las comarcas","The districts"],
+ vallesP:["Cuatro Valles nació en 1994 con Laciana, Babia, Luna y Omaña. Después se sumaron El Bernesga, El Torío y La Cepeda.","Cuatro Valles was founded in 1994 by Laciana, Babia, Luna and Omaña. El Bernesga, El Torío and La Cepeda joined later."],
+ tabs:{ver:["Qué ver","What to see"],rutas:["Rutas","Trails"],sabor:["Gastronomía","Food"],prot:["Espacios protegidos","Protected areas"]},
+ mun:["Municipios","Municipalities"],comarca:["Comarca de Cuatro Valles","Cuatro Valles district"],
+ safe:["Consulta el estado de los senderos antes de salir y lleva siempre agua, mapa y ropa de abrigo.","Check trail conditions before setting out and always carry water, a map and warm clothing."],
+ rutasT:["Rutas","Trails"],rutasP:["Senderos señalizados y rutas guiadas de Cuatro Valles.","Waymarked footpaths and guided routes in Cuatro Valles."],
+ buscar:["Buscar ruta…","Search trails…"],todas:["Todas","All"],noR:["No hay rutas con ese nombre.","No trails match that name."],
+ mapaT:["Mapa del territorio","Map of the territory"],
+ mapaP:["Toca un punto para ver qué es. Arrastra para moverte y usa + / − para acercarte.","Tap a point to see what it is. Drag to move and use + / − to zoom."],
+ mapaN:["Mapa esquemático: las posiciones son orientativas. Para llegar, usa tu aplicación de mapas habitual.","Schematic map: positions are approximate. Use your usual maps app for directions."],
+ verCom:["Ver comarca","View district"],tocaPunto:["Toca un punto del mapa.","Tap a point on the map."],
+ infoT:["Información","Information"],infoP:["Asociación Cuatro Valles, Grupo de Acción Local.","Asociación Cuatro Valles, Local Action Group."],
+ dir:["Dirección","Address"],tel:["Teléfono","Phone"],mail:["Correo electrónico","Email"],
+ copiar:["Copiar correo","Copy email"],copiado:["Copiado","Copied"],nocopia:["No se pudo copiar","Could not copy"],
+ parque:["Casa del Parque de Babia y Luna","Babia and Luna Park Visitor Centre"],uro:["Centro del Urogallo","Capercaillie Centre"],
+ fuente:["Contenidos basados en los «Manuales del Viajero por las comarcas de Cuatro Valles» y en publicaciones de la Asociación Cuatro Valles.","Content based on the Cuatro Valles «Traveller's Handbooks» and other publications by Asociación Cuatro Valles."],
+ back:["Volver","Back"],
+ foto:["Foto: cuatrovalles.es","Photo: cuatrovalles.es"],
+ fotoManual:["Foto: Manual del Viajero, Cuatro Valles","Photo: Cuatro Valles Traveller's Handbook"],
+ prev:["Foto anterior","Previous photo"],next:["Foto siguiente","Next photo"],irA:["Ir a la foto","Go to photo"],
+ wPuntos:["Puntos de interés natural y cultural","Natural and cultural points of interest"],
+ wSend:["Rutas de senderismo en cuatrovalles.es","Hiking trails at cuatrovalles.es"],
+ wGuiadas:["Rutas guiadas","Guided routes"],
+ wNat:["Patrimonio natural","Natural heritage"],
+ wOrn:["Patrimonio ornitológico","Bird heritage"],
+ wServ:["Dónde dormir y comer: servicios turísticos","Where to stay and eat: tourist services"],
+ wCom:["Las comarcas en cuatrovalles.es","The districts at cuatrovalles.es"],
+ wCont:["Contacto","Contact"],
+ webVer:["Más información en cuatrovalles.es","More information at cuatrovalles.es"],
+ manual:["Manual del Viajero de la comarca (PDF)","District Traveller's Handbook (PDF, Spanish)"],
+ geo:["Guía del Patrimonio Geológico (PDF)","Geological Heritage Guide (PDF, Spanish)"],
+ aves:["Guía de aves de Cuatro Valles (PDF)","Cuatro Valles bird guide (PDF, Spanish)"],
+ cuad:["Cuadernillo «Viajando al pasado» (PDF)","«Viajando al pasado» booklet (PDF, Spanish)"],
+ webHome:["Web oficial de Cuatro Valles","Official Cuatro Valles website"],
+ fb:["Cuatro Valles en Facebook","Cuatro Valles on Facebook"],
+ manuales:["Manuales del Viajero por comarca","Traveller's Handbooks by district"]
+};
 
-    // --- Lógica automática (no hace falta tocar nada debajo) ---
-    document.getElementById("titulo").textContent = DATOS_NEGOCIO.nombre;
-    document.getElementById("subtitulo").textContent = DATOS_NEGOCIO.subtitulo;
-    document.getElementById("wifi").textContent = DATOS_NEGOCIO.wifi;
-    document.getElementById("btn-wa").href = "https://wa.me/" + DATOS_NEGOCIO.whatsapp + "?text=" + encodeURIComponent("Hola, escribo desde la Guía QR:");
-    document.getElementById("btn-maps").href = DATOS_NEGOCIO.mapsNegocio;
+const S=(es,en)=>[es,en];
+const V=[
+{id:"laciana",plato:"img/plato-laciana.jpg",pdf:"Laciana",n:"Valle de Laciana",c:"#668c34",c2:"#45611f",rio:S("Río Sil","River Sil"),mun:"Villablino",
+ intro:S("Valle del río Sil en el extremo noroeste del territorio. Tierra de osos y urogallos, con bosques mixtos, brañas, lagunas glaciares y una fuerte huella de la minería del carbón.","Valley of the River Sil at the far north-west of the territory. Land of bears and capercaillies, with mixed woodland, mountain pastures, glacial lakes and a strong coal-mining heritage."),
+ ver:[[S("Centro del Urogallo","Capercaillie Centre"),S("Caboalles de Arriba. Información sobre rutas y naturaleza del valle. Tel. 987 49 01 07.","Caboalles de Arriba. Information on trails and nature in the valley. Tel. +34 987 49 01 07.")],
+  [S("Puente de las Palomas","Puente de las Palomas bridge"),S("Salva la entalladura del río Sil y une por carretera Babia y Laciana.","Spans the River Sil gorge and links Babia and Laciana by road.")],
+  [S("Hórreos de Laciana y Lechería de Sosas","Laciana granaries and Sosas dairy"),S("Arquitectura tradicional ligada a la vida ganadera del valle.","Traditional buildings tied to the valley's livestock farming.")],
+  [S("Bosque mixto de Sosas de Laciana","Sosas de Laciana mixed forest"),S("Uno de los paisajes forestales más ricos de la comarca.","One of the richest woodland landscapes in the district.")],
+  [S("Casona de Sierra Pambley","Sierra Pambley manor house"),S("Villablino. Colección etnográfica.","Villablino. Ethnographic collection.")],
+  [S("Laguna del Castro","Laguna del Castro lake"),S("Villaseca de Laciana. Patrimonio geológico de origen glaciar.","Villaseca de Laciana. Geological heritage of glacial origin.")]],
+ rutas:[["Braña de la Degollada",S("Senderismo","Hiking")],["Cueto Nidio",S("Senderismo · 15,7 km · 5 h 30 min","Hiking · 15.7 km · 5 h 30 min")],["Los Molinos",S("Ruta guiada","Guided route")],[S("Camino Natural Villablino – Villaseca","Villablino – Villaseca Nature Trail"),S("Senderismo · 7,7 km · 1 h 40 min","Hiking · 7.7 km · 1 h 40 min")]],
+ sabor:[S("Empanada de tapa","Empanada de tapa (covered pie)"),S("El plato que el Manual del Viajero destaca para Laciana.","The dish the Traveller's Handbook highlights for Laciana.")],
+ prot:[S("Reserva de la Biosfera de Laciana","Laciana Biosphere Reserve")]},
+{id:"babia",plato:"img/plato-babia.jpg",pdf:"Babia",n:"Babia",c:"#00a3dc",c2:"#00729c",rio:S("Ríos Luna y Sil","Rivers Luna and Sil"),mun:"Cabrillanes · San Emiliano",
+ intro:S("La tierra que dio origen a la expresión «estar en Babia». Aquí nacen el Sil y el Luna, bajo la mirada de Peña Ubiña (2.417 m). Valle de pastos de verano, trashumancia y casonas solariegas.","The land behind the Spanish saying «estar en Babia» (to be daydreaming). The Sil and Luna rivers rise here, beneath Peña Ubiña (2,417 m). A valley of summer pastures, transhumance and old manor houses."),
+ ver:[[S("Riolago de Babia","Riolago de Babia"),S("Conjunto rural con la Casa del Parque de Babia y Luna, en el antiguo palacio de los Quiñones.","Village ensemble with the Babia and Luna Park Visitor Centre in the old Quiñones palace.")],
+  [S("Laguna de Lago de Babia","Lago de Babia lake"),S("Lago de origen glaciar junto al pueblo del mismo nombre.","Glacial lake beside the village of the same name.")],
+  [S("Santuario de Carrasconte","Carrasconte Sanctuary"),S("Junto a la Piedra Furada, que marca el límite entre Babia y Laciana.","Next to the Piedra Furada stone, which marks the boundary between Babia and Laciana.")],
+  [S("Ermita de Pruneda","Pruneda Chapel"),S("Límite histórico entre los concejos de Babia y Luna.","Historic boundary between Babia and Luna.")],
+  [S("Hórreos de Torrestío","Torrestío granaries"),S("Arquitectura tradicional de la Babia alta.","Traditional architecture of Upper Babia.")],
+  [S("Iglesia de Candemuela","Candemuela Church"),S("Patrimonio religioso de la Babia baja.","Religious heritage of Lower Babia.")],
+  [S("Escuela de escalada Cuatro Valles","Cuatro Valles climbing school"),S("Zona de Villafeliz de Babia.","Villafeliz de Babia area.")]],
+ rutas:[["Las Verdes",S("Senderismo · salida desde Torre de Babia","Hiking · starts in Torre de Babia")],[S("Las fuentes del Sil","Sources of the Sil"),S("Senderismo","Hiking")],[S("Por el entorno de Ubiña","Around Peña Ubiña"),S("Senderismo · alta montaña","Hiking · high mountain")]],
+ sabor:[S("Yosco","Yosco"),S("El plato tradicional que recoge el Manual del Viajero para Babia.","The traditional dish listed in the Traveller's Handbook for Babia.")],
+ prot:[S("Reserva de la Biosfera de Babia","Babia Biosphere Reserve"),S("Parque Natural Valles de Babia y Luna","Babia and Luna Valleys Natural Park")]},
+{id:"luna",plato:"img/plato-luna.jpg",pdf:"Luna",n:"Luna",c:"#f8c300",c2:"#c99a00",tx:"#1f1a17",rio:S("Río Luna","River Luna"),mun:"Los Barrios de Luna · Sena de Luna · Soto y Amío · Carrocera · Santa María de Ordás · Rioseco de Tapia",
+ intro:S("Valle marcado por el serpenteante río Luna y su gran embalse. Castillos, ermitas y pueblos de tradición ganadera se mezclan con una riqueza geológica única.","A valley shaped by the winding River Luna and its large reservoir. Castles, chapels and farming villages blend with a unique geological wealth."),
+ ver:[[S("Castillo de Luna","Luna Castle"),S("Fortaleza medieval donde realidad y leyenda dan origen a la comarca.","Medieval fortress where history and legend gave rise to the district.")],
+  [S("Puente Fernández Casado","Fernández Casado Bridge"),S("Hito de la ingeniería civil contemporánea sobre el embalse de Barrios de Luna.","A landmark of modern civil engineering over the Barrios de Luna reservoir.")],
+  [S("Sabinar de Mirantes de Luna","Mirantes de Luna juniper wood"),S("Bosque singular de sabinas.","A remarkable juniper woodland.")],
+  [S("Serie geológica de Los Barrios de Luna","Los Barrios de Luna rock sequence"),S("Rocas en capas que guardan el registro de un antiguo mar paleozoico.","Layered rocks that record an ancient Palaeozoic sea.")],
+  [S("Contraembalse de Selga de Ordás","Selga de Ordás reservoir"),S("Buen punto para la observación de aves.","A good spot for birdwatching.")],
+  [S("Brañas de Caldas de Luna","Caldas de Luna pastures"),S("Paisaje ganadero de montaña junto al balneario.","Mountain pasture landscape near the spa.")]],
+ rutas:[[S("Viajando al pasado","Journey to the past"),S("Ruta guiada · geología e historia","Guided route · geology and history")],[S("Entre Portilla y Sagüera","Between Portilla and Sagüera"),S("Senderismo señalizado","Waymarked hiking")]],
+ sabor:[S("Caldereta de cordero","Lamb stew (caldereta)"),S("Herencia de la tradición pastoril y trashumante del valle.","A legacy of the valley's shepherding and transhumance tradition.")],
+ prot:[S("Reserva de la Biosfera Valles de Omaña y Luna","Omaña and Luna Valleys Biosphere Reserve"),S("Parque Natural Valles de Babia y Luna","Babia and Luna Valleys Natural Park")]},
+{id:"omana",plato:"img/plato-omana.jpg",pdf:"Omana",n:"Omaña",c:"#8c8b8b",c2:"#5f5e5e",rio:S("Río Omaña","River Omaña"),mun:"Murias de Paredes · Riello · Valdesamario · Las Omañas",
+ intro:S("Valle tranquilo y poco transitado, con huella de antiguos glaciares en su curso alto, rebollares, presencia romana y antiguas explotaciones de oro.","A quiet, little-visited valley with traces of ancient glaciers upstream, oak woods, Roman remains and old gold workings."),
+ ver:[[S("Curso alto del Omaña","Upper Omaña"),S("Paisaje glaciar a los pies de cumbres de más de 2.000 m como el Alto de la Cañada, el Tambarón o el Nevadín.","Glacial landscape beneath peaks over 2,000 m such as Alto de la Cañada, Tambarón and Nevadín.")],
+  [S("La presencia de Roma","Roman heritage"),S("Vestigios de la explotación aurífera romana.","Remains of Roman gold mining.")],
+  [S("Rebollares de Omaña","Omaña oak woods"),S("Bosques que forman parte de la Reserva de la Biosfera.","Woodland within the Biosphere Reserve.")],
+  [S("La ribera del Omaña","The Omaña riverside"),S("Pueblos, molinos y vegas a lo largo del río.","Villages, mills and meadows along the river.")]],
+ rutas:[[S("Las fuentes del Omaña","Sources of the Omaña"),S("Senderismo","Hiking")],[S("La ribera del Omaña","The Omaña riverside"),S("Senderismo","Hiking")],[S("Los caminos de la trashumancia","Transhumance paths"),S("Senderismo","Hiking")]],
+ sabor:[S("Sopas de trucha","Trout soup"),S("El sabor del río Omaña llevado a la mesa.","The taste of the River Omaña, brought to the table.")],
+ prot:[S("Reserva de la Biosfera Valles de Omaña y Luna","Omaña and Luna Valleys Biosphere Reserve")]},
+{id:"bernesga",plato:"img/plato-bernesga.jpg",pdf:"Bernesga",n:"El Bernesga",c:"#4f6e27",c2:"#2f4515",rio:S("Río Bernesga","River Bernesga"),mun:"La Pola de Gordón · Villamanín · La Robla · Cuadros",
+ intro:S("El Bernesga nace en el puerto de Pajares y recorre la Tierra de Arbas, La Tercia, Gordón, Alba y Fenar. Valle de paso histórico y del Camino de San Salvador.","The Bernesga rises at the Pajares pass and flows through Arbas, La Tercia, Gordón, Alba and Fenar. A historic route and part of the Camino de San Salvador."),
+ ver:[[S("El Faedo de Ciñera","Faedo de Ciñera beech wood"),S("Hayedo con ejemplares centenarios, premio nacional al bosque mejor cuidado de España.","Beech wood with centuries-old trees, winner of Spain's national award for best-kept forest.")],
+  [S("Hoces del Villar","Hoces del Villar gorge"),S("Desfiladero por el que caminaban los mineros hacia Ciñera y Santa Lucía.","The gorge miners once walked through to Ciñera and Santa Lucía.")],
+  [S("Colegiata de Santa María de Arbas","Santa María de Arbas Collegiate Church"),S("Joya románica en Arbas del Puerto.","A Romanesque gem in Arbas del Puerto.")],
+  [S("Santuario del Buen Suceso","Buen Suceso Sanctuary"),S("Huergas de Gordón.","Huergas de Gordón.")],
+  [S("Colonia de cigüeñas","Stork colony"),S("Santibáñez.","Santibáñez.")],
+  [S("Camino de San Salvador","Camino de San Salvador"),S("El valle se hace camino hacia Oviedo.","The pilgrim way through the valley to Oviedo.")]],
+ rutas:[["El Faedo",S("Ruta guiada · 5 km ida y vuelta · fácil, apta para niños","Guided route · 5 km return · easy, child-friendly")],[S("Ciñera – Villar del Puerto","Ciñera – Villar del Puerto"),S("Senderismo · 11 km · dificultad media","Hiking · 11 km · moderate")],[S("El valle de Arbas","The Arbas valley"),S("Senderismo","Hiking")],[S("Los puertos de verano","Summer pastures"),S("Senderismo","Hiking")],["El Fontañán",S("Senderismo","Hiking")],[S("Los campos del Bernesga","Bernesga fields"),S("Senderismo","Hiking")]],
+ sabor:[S("Embutidos","Cured sausages"),S("Tradición chacinera de la montaña central leonesa.","The cured-meat tradition of León's central mountains.")],
+ prot:[S("Reserva de la Biosfera del Alto Bernesga","Alto Bernesga Biosphere Reserve"),S("LIC Montaña Central de León","Montaña Central de León SCI")]},
+{id:"torio",plato:"img/plato-torio.jpg",pdf:"Torio",n:"El Torío",c:"#0081b0",c2:"#00557a",rio:S("Río Torío","River Torío"),mun:"Vegacervera · Cármenes · Matallana de Torío · Garrafe de Torío",
+ intro:S("El Torío nace en el corazón de la Cordillera Cantábrica y es un río salvaje que ha excavado hoces y cuevas en la roca caliza. Frontera bioclimática y antigua despensa de la ciudad de León.","The Torío rises in the heart of the Cantabrian Mountains, a wild river that has carved gorges and caves in the limestone. A climatic frontier and once the larder of the city of León."),
+ ver:[[S("Cueva de Valporquero","Valporquero Cave"),S("Uno de los grandes tesoros naturales de la provincia, cerca de Valporquero de Torío.","One of the province's great natural treasures, near Valporquero de Torío.")],
+  [S("Hoces de Vegacervera","Vegacervera Gorge"),S("Garganta de grandes paredes calizas; paseo sencillo y familiar.","A gorge with towering limestone walls; an easy family walk.")],
+  [S("Las Manzanedas","Las Manzanedas"),S("Pueblos de la ribera del Torío con historia monástica.","Riverside villages with a monastic past.")],
+  [S("La mina","Mining heritage"),S("Patrimonio minero del valle.","The valley's mining heritage.")]],
+ rutas:[[S("De Valporquero a Valle y Coladilla","Valporquero to Valle and Coladilla"),S("Senderismo · 13,8 km · 4 h","Hiking · 13.8 km · 4 h")],[S("De Ubierzo a Sancenas","Ubierzo to Sancenas"),S("Senderismo","Hiking")],["Pico Gallo",S("Senderismo","Hiking")],[S("Los Sierros Negros y El Cardayal","Los Sierros Negros and El Cardayal"),S("Senderismo","Hiking")],["Vía Bardaya",S("Senderismo","Hiking")],[S("Las Tierras del Torío","Lands of the Torío"),S("Senderismo","Hiking")]],
+ sabor:[S("Cecina de chivo","Cured goat meat (cecina de chivo)"),S("Producto estrella de Vegacervera y del alto Torío.","The signature product of Vegacervera and the upper Torío.")],
+ prot:[S("Reserva de la Biosfera de Los Argüellos","Los Argüellos Biosphere Reserve")]},
+{id:"cepeda",plato:"img/plato-cepeda.jpg",pdf:"Cepeda",n:"La Cepeda",c:"#3a3430",c2:"#1f1a17",rio:S("Ríos Tuerto y Porcos","Rivers Tuerto and Porcos"),mun:"Quintana del Castillo · Magaz de Cepeda · Villagatón-Brañuelas",
+ intro:S("Lugar tradicional de paso, en la encrucijada entre Omaña, la Maragatería y el Órbigo. Brezales, pinares, embalses y el Camino de Santiago.","A traditional crossroads between Omaña, Maragatería and the Órbigo. Heathland, pine woods, reservoirs and the Way of St James."),
+ ver:[[S("Camino de Compostela","Way of St James"),S("La Cepeda, tierra de paso de peregrinos.","La Cepeda, a land crossed by pilgrims.")],
+  [S("Embalses de Villameca y Benamarías","Villameca and Benamarías reservoirs"),S("Láminas de agua entre brezos y pinares.","Lakes set among heather and pine.")],
+  [S("Brezos y pinares","Heather and pine"),S("Paisaje de contrastes entre la Cepeda Alta y la Cepeda Baja.","Contrasting landscapes between Upper and Lower Cepeda.")]],
+ rutas:[[S("Los Cañones del Górgora","Górgora canyons"),S("Senderismo","Hiking")],["La Isla",S("Senderismo","Hiking")],["El Celemín",S("Senderismo · junto al embalse de Benamarías","Hiking · by the Benamarías reservoir")],["La Laguna Gallega",S("Senderismo","Hiking")]],
+ sabor:[S("Cocido cepedano","Cepeda stew (cocido)"),S("El plato más reconocido de la comarca.","The district's best-known dish.")],
+ prot:[S("Red Natura 2000 en parte del territorio","Natura 2000 network in part of the area")]}
+];
 
-    const lista = document.getElementById("lista");
-    function pintar(cat) {
-      const items = cat === "todos" ? DATOS_NEGOCIO.elementos : DATOS_NEGOCIO.elementos.filter(e => e.categoria === cat);
-      lista.innerHTML = items.map(it =>
-        `<article class="tarjeta">
-          <div class="meta"><span>${it.etiqueta}</span><span>${it.distancia}</span></div>
-          <h2>${it.titulo}</h2>
-          <p>${it.descripcion}</p>
-          <a class="btn btn-ruta" target="_blank" rel="noopener" href="${it.maps}">Cómo llegar (Google Maps)</a>
-        </article>`
-      ).join("");
-    }
-    document.querySelectorAll(".filtro").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filtro").forEach(b => b.classList.remove("activo"));
-        btn.classList.add("activo");
-        pintar(btn.dataset.cat);
-      });
-    });
-    pintar("todos");
-  </script>
+/* Puntos del mapa: [nombre, comarca, lat, lon, tipo] (posiciones orientativas) */
+const P=[
+ ["Villablino","laciana",42.94,-6.32,"pueblo"],[S("Centro del Urogallo","Capercaillie Centre"),"laciana",42.97,-6.38,"natura"],
+ ["Riolago de Babia","babia",42.97,-6.02,"natura"],["Peña Ubiña","babia",43.02,-5.95,"cima"],["Lago de Babia","babia",42.98,-6.13,"natura"],["Cabrillanes","babia",42.95,-6.15,"pueblo"],
+ [S("Castillo de Luna","Luna Castle"),"luna",42.84,-5.84,"patrimonio"],[S("Embalse de Barrios de Luna","Barrios de Luna reservoir"),"luna",42.87,-5.88,"natura"],["Sena de Luna","luna",42.93,-5.95,"pueblo"],
+ ["Murias de Paredes","omana",42.86,-6.19,"pueblo"],["Riello","omana",42.77,-5.97,"pueblo"],
+ [S("Faedo de Ciñera","Faedo de Ciñera"),"bernesga",42.86,-5.70,"natura"],[S("Colegiata de Arbas","Arbas Collegiate Church"),"bernesga",43.0,-5.74,"patrimonio"],["La Pola de Gordón","bernesga",42.85,-5.67,"pueblo"],
+ [S("Cueva de Valporquero","Valporquero Cave"),"torio",42.905,-5.553,"natura"],[S("Hoces de Vegacervera","Vegacervera Gorge"),"torio",42.88,-5.535,"natura"],["Matallana de Torío","torio",42.86,-5.52,"pueblo"],
+ ["Quintana del Castillo","cepeda",42.66,-6.05,"pueblo"],[S("Embalse de Benamarías","Benamarías reservoir"),"cepeda",42.69,-6.0,"natura"],["Magaz de Cepeda","cepeda",42.61,-5.98,"pueblo"]
+];
+const TIPO={pueblo:S("Localidad","Town"),natura:S("Naturaleza","Nature"),patrimonio:S("Patrimonio","Heritage"),cima:S("Cumbre","Peak")};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const main=$("#main"),topbar=$("#top"),brand=$("#brand");
+const foto=(k,tab)=>{const f=FOTOS[k];return typeof f==="string"?f:(f&&f[tab])||""};
+
+$("#logo").innerHTML=LOGO?`<img src="${esc(LOGO)}" alt="Logo Cuatro Valles">`:`<svg viewBox="0 0 40 40" aria-label="Cuatro Valles"><rect x="8" y="8" width="24" height="24" transform="rotate(45 20 20)" fill="none" stroke="#18231c" stroke-width="3"/><path d="M10 24l6-6 4 4 4-6 6 8" fill="none" stroke="#2f6b3a" stroke-width="2.5"/></svg>`;
+
+function ridge(c,c2,seed,h){
+  const pts=n=>{let d="M0 "+h;for(let i=0;i<=10;i++){d+=` L${i*40} ${(h*(.35+.35*Math.abs(Math.sin(seed*(i+1)*1.7+n)))+n*12).toFixed(1)}`}return d+` L400 ${h} Z`};
+  return `<svg viewBox="0 0 400 ${h}" preserveAspectRatio="none" aria-hidden="true"><rect width="400" height="${h}" fill="${c}"/><path d="${pts(0)}" fill="${c2}" opacity=".55"/><path d="${pts(1.3)}" fill="${c2}" opacity=".85"/><path d="M0 ${h} Q200 ${h-26} 400 ${h-8} L400 ${h}Z" fill="#000" opacity=".18"/></svg>`;
+}
+const heroSVG=`<svg viewBox="0 0 720 420" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00729c"/><stop offset="1" stop-color="#7fd0ee"/></linearGradient><linearGradient id="riv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fd0e8"/><stop offset="1" stop-color="#cfeef7"/></linearGradient></defs>
+<rect width="720" height="420" fill="url(#sky)"/><circle cx="600" cy="150" r="34" fill="#f8c300"/>
+<path d="M0 300 L90 210 L150 250 L250 150 L330 230 L420 170 L520 250 L610 190 L720 260 L720 420 L0 420Z" fill="#6f6d6c"/>
+<path d="M250 150 L278 176 L262 178 L250 168 L238 182 L226 176Z M610 190 L632 210 L618 212 L606 204 L596 214Z" fill="#fff" opacity=".9"/>
+<path d="M0 330 L120 270 L230 310 L340 260 L470 315 L590 275 L720 320 L720 420 L0 420Z" fill="#4f6e27"/>
+<path d="M0 370 L160 330 L300 360 L450 335 L600 365 L720 345 L720 420 L0 420Z" fill="#668c34"/>
+<path d="M-10 420 C160 395 220 380 330 388 C450 397 520 372 730 378 L730 392 C540 388 470 410 340 404 C230 398 170 412 -10 432Z" fill="url(#riv)"/>
+<g fill="#2f4515"><path d="M70 352 l10 -26 l10 26z"/><path d="M92 356 l8 -20 l8 20z"/><path d="M630 352 l10 -28 l10 28z"/><path d="M655 356 l8 -20 l8 20z"/></g></svg>`;
+const WEB="https://www.cuatrovalles.es",UP="https://cuatrovalles.es/wp-content/uploads/";
+const LK={geo:UP+"2021/08/guiageo.pdf",aves:UP+"2021/08/guia-aves-red.pdf",cuad:UP+"Cuadernillo-Viajando-al-pasado.pdf",fb:"https://www.facebook.com/asociacioncuatrovalles"};
+const PG=p=>"https://cuatrovalles.es/"+p+"/";
+const manualURL=v=>UP+"2021/08/Manual-"+v.pdf+".pdf";
+const wl=(href,label,sub)=>`<a class="weblink" href="${esc(href)}" target="_blank" rel="noopener"><span>${esc(label)}${sub?`<small>${esc(sub)}</small>`:""}</span></a>`;
+const photoHTML=(src,cap)=>src?`<figure class="photo"><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy">${cap?`<figcaption>${esc(cap)}</figcaption>`:""}</figure>`:"";
+
+const SLIDES=[["img/las-verdes.jpg","babia",S("Las Verdes","Las Verdes")],["img/laciana.jpg","laciana"],["img/babia.jpg","babia"],["img/luna.jpg","luna",S("Embalse de Barrios de Luna","Barrios de Luna reservoir")],["img/omana.jpg","omana"],["img/bernesga.jpg","bernesga",S("El Faedo de Ciñera","Faedo de Ciñera beech wood")],["img/hoces.jpg","torio",S("Hoces de Vegacervera","Vegacervera Gorge")],["img/torio.jpg","torio"],["img/puente-torio.jpg","torio"],["img/cepeda.jpg","cepeda"]];
+let slide=0,carTimer=null;
+function carousel(){
+  return `<div class="car" id="car" aria-roledescription="carrusel">${SLIDES.map((x,i)=>{const v=V.find(v=>v.id===x[1]);return `<button class="slide" data-go="${v.id}" aria-label="${esc(v.n)}"><img src="${esc(x[0])}" alt="${esc(x[2]?t(x[2]):v.n)}" ${i>1?'loading="lazy"':''}><span>${esc(x[2]?t(x[2]):v.n)}${x[2]?`<small>${esc(v.n)}</small>`:""}</span></button>`}).join("")}</div>
+  <button class="cnav p" data-car="-1" aria-label="${t(UI.prev)}">‹</button><button class="cnav n" data-car="1" aria-label="${t(UI.next)}">›</button>
+  <div class="dots">${SLIDES.map((x,i)=>`<button data-dot="${i}" aria-label="${t(UI.irA)} ${i+1}" aria-current="${i===slide}"></button>`).join("")}</div>
+  <span class="credit">${t(UI.foto)}</span>`;
+}
+function goSlide(i){const c=$("#car");if(!c)return;slide=(i+SLIDES.length)%SLIDES.length;c.scrollTo({left:slide*c.clientWidth});dotsSync()}
+function dotsSync(){document.querySelectorAll("[data-dot]").forEach(d=>d.setAttribute("aria-current",+d.dataset.dot===slide))}
+function startCar(){clearInterval(carTimer);if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;carTimer=setInterval(()=>{if(!$("#car")){clearInterval(carTimer);return}goSlide(slide+1)},5000)}
+function initCar(){const c=$("#car");if(!c)return;c.scrollLeft=slide*c.clientWidth;let to;c.addEventListener("scroll",()=>{clearTimeout(to);to=setTimeout(()=>{slide=Math.round(c.scrollLeft/c.clientWidth);dotsSync()},80)},{passive:true});
+  ["pointerdown","touchstart"].forEach(ev=>c.addEventListener(ev,()=>startCar(),{passive:true}));startCar()}
+function home(){
+  return `<section class="hero">${carousel()}<div class="txt"><h1>${t(UI.heroT)}</h1><p>${t(UI.heroP)}</p></div></section>
+  <section class="sec"><div class="facts"><div class="fact"><b>7</b><span>${t(UI.f1)}</span></div><div class="fact"><b>25</b><span>${t(UI.f2)}</span></div><div class="fact"><b>6/7</b><span>${t(UI.f3)}</span></div></div></section>
+  <section class="sec"><h2>${t(UI.pick)}</h2><p class="lead">${t(UI.pickP)}</p>
+  <div class="grid">${V.map((v,i)=>{const f=foto(v.id,"ver");return `<button class="vcard" data-go="${v.id}" style="--tx:${v.tx||"#fff"}">${f?`<img src="${esc(f)}" alt=""><i></i>`:ridge(v.c,v.c2,i+1,150)}<b>${esc(v.n)}</b><span>${esc(t(v.rio))}</span></button>`}).join("")}</div></section>
+  <section class="sec"><div class="item"><h3>${t(UI.natT)}</h3><p>${t(UI.natP)}</p></div>${wl(WEB,t(UI.webHome),"www.cuatrovalles.es")}</section>`;
+}
+function valles(){
+  return `<section class="sec"><h2>${t(UI.vallesT)}</h2><p class="lead">${t(UI.vallesP)}</p>
+  ${V.map((v,i)=>`<button class="item" data-go="${v.id}" style="width:100%;text-align:left;display:flex;gap:14px;align-items:center;color:inherit">
+   <span style="flex:none;width:56px;height:56px;border-radius:14px;overflow:hidden;position:relative">${ridge(v.c,v.c2,i+1,56)}</span>
+   <span><h3>${esc(v.n)}</h3><p>${esc(v.mun)}</p></span></button>`).join("")}${wl(PG("mapa/comarcas"),t(UI.wCom),"cuatrovalles.es")}</section>`;
+}
+let tabSel="ver";
+function valle(v,i){
+  const hf=foto(v.id,"ver");
+  return `<section class="vhead" style="--tx:${hf?"#fff":(v.tx||"#fff")}">${hf?`<img src="${esc(hf)}" alt="${esc(v.n)}"><i class="shade"></i>`:ridge(v.c,v.c2,i+1,190)}<div class="txt"><h1>${esc(v.n)}</h1><p>${esc(t(v.rio))}</p></div>${hf?`<span class="credit">${t(UI.foto)}</span>`:""}</section>
+  <div class="tabs" role="tablist">${Object.keys(UI.tabs).map(k=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${k===tabSel}">${t(UI.tabs[k])}</button>`).join("")}</div>
+  <div class="panel" id="panel">${panel(v)}</div>`;
+}
+function panel(v){
+  const ph=tabSel==="ver"?"":photoHTML(foto(v.id,tabSel),v.n+" · "+t(UI.tabs[tabSel])+" · "+t(UI.foto));
+  const man=wl(manualURL(v),t(UI.manual),"cuatrovalles.es");
+  if(tabSel==="ver")return ph+`<p class="intro">${esc(t(v.intro))}</p><p class="note">${t(UI.mun)}: ${esc(v.mun)}</p>`+v.ver.map(([a,b])=>`<div class="item"><h3>${esc(t(a))}</h3><p>${esc(t(b))}</p></div>`).join("")+wl(PG("patrimonio-natural/puntos-de-interes"),t(UI.wPuntos),"cuatrovalles.es")+man;
+  if(tabSel==="rutas")return ph+v.rutas.map(r=>routeHTML(r)).join("")+wl(PG("senderismo/acceso-a-rutas-de-senderismo"),t(UI.wSend),"cuatrovalles.es")+wl(PG("senderismo/rutas-guiadas"),t(UI.wGuiadas),"cuatrovalles.es")+man+(v.id==="luna"?wl(LK.cuad,t(UI.cuad),"cuatrovalles.es"):"")+`<p class="note">${t(UI.safe)}</p>`;
+  if(tabSel==="sabor")return `<figure class="dishwrap"><img class="dishimg" src="${esc(v.plato)}" alt="${esc(t(v.sabor[0]))}"><div class="dish"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1b4332" stroke-width="2"><path d="M3 12h18a9 9 0 0 1-18 0zM8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/></svg></span><div><h3 style="font-size:22px">${esc(t(v.sabor[0]))}</h3><p style="margin:4px 0 0;color:var(--soft)">${esc(t(v.sabor[1]))}</p></div></div><figcaption>${t(UI.fotoManual)}</figcaption></figure>`+wl(PG("servicios-turisticos/listado-servicios-turistico"),t(UI.wServ),"cuatrovalles.es")+man;
+  return ph+v.prot.map(p=>`<div class="item"><h3>${esc(t(p))}</h3></div>`).join("")+wl(PG("patrimonio-natural/patrimonio-natural-introduccion"),t(UI.wNat),"cuatrovalles.es")+wl(PG("patrimonio-natural/patrimonio-geologico"),t(UI.geo).replace(" (PDF)",""),"cuatrovalles.es")+wl(PG("patrimonio-natural/patrimonio-ornitologico"),t(UI.wOrn),"cuatrovalles.es");
+}
+function routeHTML(r,com){
+  const parts=t(r[1]).split(" · ");
+  return `<div class="item route"><span class="mk" aria-hidden="true"></span><div><h3>${esc(t(r[0]))}</h3>${com?`<p>${esc(com)}</p>`:""}<div>${parts.map(p=>`<span class="tag">${esc(p)}</span>`).join("")}</div></div></div>`;
+}
+let rf="todas",rq="";
+function rutas(){
+  return `<section class="sec"><h2>${t(UI.rutasT)}</h2><p class="lead">${t(UI.rutasP)}</p>
+  <input class="search" id="rq" type="search" placeholder="${t(UI.buscar)}" value="${esc(rq)}" aria-label="${t(UI.buscar)}">
+  <div class="chips">${[["todas",t(UI.todas)]].concat(V.map(v=>[v.id,v.n])).map(([k,l])=>`<button class="tab" data-rf="${k}" aria-selected="${k===rf}">${esc(l)}</button>`).join("")}</div>
+  <div id="rlist">${rlist()}</div>${wl(PG("senderismo/acceso-a-rutas-de-senderismo"),t(UI.wSend),"cuatrovalles.es")}${wl(PG("senderismo/rutas-guiadas"),t(UI.wGuiadas),"cuatrovalles.es")}<h3 style="font-size:20px;margin:18px 0 4px">${t(UI.manuales)}</h3>${V.map(v=>wl(manualURL(v),v.n,"PDF · cuatrovalles.es")).join("")}</section>`;
+}
+function rlist(){
+  const q=rq.trim().toLowerCase();
+  const out=V.filter(v=>rf==="todas"||v.id===rf).flatMap(v=>v.rutas.filter(r=>!q||t(r[0]).toLowerCase().includes(q)).map(r=>routeHTML(r,v.n)));
+  return out.length?out.join(""):`<p class="empty">${t(UI.noR)}</p>`;
+}
+
+/* ---- Mapa ---- */
+const B={n:43.08,s:42.56,w:-6.55,e:-5.35},MW=600,MH=630;
+const px=(la,lo)=>[(lo-B.w)/(B.e-B.w)*MW,(B.n-la)/(B.n-B.s)*MH];
+let mSel=null,mFilt=null,vb=[0,0,MW,MH];
+function mapa(){
+  const zones=V.map(v=>{const ps=P.filter(p=>p[1]===v.id).map(p=>px(p[2],p[3]));const cx=ps.reduce((a,p)=>a+p[0],0)/ps.length,cy=ps.reduce((a,p)=>a+p[1],0)/ps.length;
+    const r=Math.min(78,Math.max(48,...ps.map(p=>Math.hypot(p[0]-cx,p[1]-cy)+18)));return {v,cx,cy,r}});
+  const leon=px(42.6,-5.57);
+  return `<section class="sec"><h2>${t(UI.mapaT)}</h2><p class="lead">${t(UI.mapaP)}</p>
+  <div class="mapwrap"><svg id="msvg" viewBox="${vb.join(" ")}" role="img" aria-label="${t(UI.mapaT)}">
+   <rect x="-400" y="-400" width="${MW+800}" height="${MH+800}" fill="var(--map)"/>
+   <text x="${MW/2}" y="26" text-anchor="middle" class="mlabel" opacity=".6">ASTURIAS ↑</text>
+   ${zones.map(z=>`<g data-z="${z.v.id}" style="cursor:pointer" opacity="${mFilt&&mFilt!==z.v.id?.25:1}"><circle cx="${z.cx.toFixed(0)}" cy="${z.cy.toFixed(0)}" r="${z.r.toFixed(0)}" fill="${z.v.c}" fill-opacity=".22" stroke="${z.v.c}" stroke-width="2" stroke-dasharray="6 5"/><text x="${z.cx.toFixed(0)}" y="${(z.cy-z.r+20).toFixed(0)}" text-anchor="middle" class="zlabel" fill="${z.v.c2}">${esc(z.v.n)}</text></g>`).join("")}
+   <g><circle cx="${leon[0]}" cy="${leon[1]}" r="7" fill="var(--ink)"/><text x="${leon[0]+12}" y="${leon[1]+5}" class="mlabel">León ↘</text></g>
+   ${P.map((p,i)=>{const [x,y]=px(p[2],p[3]);const v=V.find(v=>v.id===p[1]);const big=p[4]!=="pueblo";
+     return `<g class="pin${mSel===i?" on":""}" data-p="${i}" opacity="${mFilt&&mFilt!==p[1]?.25:1}" tabindex="0" role="button" aria-label="${esc(t(p[0]))}"><circle class="h" cx="${x}" cy="${y}" r="20"/>
+     ${p[4]==="cima"?`<path class="dot" d="M${x} ${y-11}l10 17h-20z" fill="#3d4a52" stroke="#fff" stroke-width="2"/>`:`<circle class="dot" cx="${x}" cy="${y}" r="${big?9:6}" fill="${big?v.c:"#fff"}" stroke="${big?"#fff":v.c}" stroke-width="${big?2.5:3}"/>`}
+     ${big||mSel===i?`<text x="${x>MW-150?x-13:x+13}" y="${y+5}" text-anchor="${x>MW-150?"end":"start"}" class="mlabel">${esc(t(p[0]))}</text>`:""}</g>`}).join("")}
+  </svg><div class="zoom"><button data-zm="in" aria-label="Acercar">+</button><button data-zm="out" aria-label="Alejar">−</button></div></div>
+  <div class="legend">${V.map(v=>`<button data-mf="${v.id}" aria-pressed="${mFilt===v.id}"><i style="background:${v.c}"></i>${esc(v.n)}</button>`).join("")}</div>
+  <div id="mcard" class="mcard">${mcard()}</div><p class="note">${t(UI.mapaN)}</p>${wl(PG("mapa/comarcas"),t(UI.wCom),"cuatrovalles.es")}</section>`;
+}
+function mcard(){
+  if(mSel===null)return `<p class="note">${t(UI.tocaPunto)}</p>`;
+  const p=P[mSel],v=V.find(v=>v.id===p[1]);
+  return `<div class="item"><span class="tag">${esc(t(TIPO[p[4]]))}</span><h3 style="margin-top:6px">${esc(t(p[0]))}</h3><p>${esc(v.n)}</p><button class="go" data-go="${v.id}">${t(UI.verCom)} →</button>${wl(manualURL(v),t(UI.manual),"cuatrovalles.es")}</div>`;
+}
+function setVB(){const s=$("#msvg");if(s)s.setAttribute("viewBox",vb.map(n=>n.toFixed(1)).join(" "))}
+function zoom(f){const cx=vb[0]+vb[2]/2,cy=vb[1]+vb[3]/2;const w=Math.min(MW*1.2,Math.max(150,vb[2]*f)),h=w*MH/MW;vb=[cx-w/2,cy-h/2,w,h];setVB()}
+
+function info(){
+  return `<section class="sec"><h2>${t(UI.infoT)}</h2><p class="lead">${t(UI.infoP)}</p>
+  <div class="item"><h3>${t(UI.dir)}</h3><p>Avda. Manocho, 92 (Edificio de Usos Múltiples)<br>24120 Canales – La Magdalena (León)</p></div>
+  <div class="item"><h3>${t(UI.tel)}</h3><p><a href="tel:+34987581666">987 581 666</a></p></div>
+  <div class="item"><h3>${t(UI.mail)}</h3><p><a href="mailto:cuatrovalles@cuatrovalles.es">cuatrovalles@cuatrovalles.es</a></p><button class="copy" id="cp">${t(UI.copiar)}</button></div>
+  ${wl(PG("contacto"),t(UI.wCont),"cuatrovalles.es/contacto")}${wl(WEB,t(UI.webHome),"www.cuatrovalles.es")}${wl(LK.fb,t(UI.fb),"facebook.com/asociacioncuatrovalles")}
+  <div class="item"><h3>${t(UI.parque)}</h3><p>Riolago de Babia (San Emiliano)</p></div>
+  <div class="item"><h3>${t(UI.uro)}</h3><p>Caboalles de Arriba (Villablino) · 987 49 01 07</p></div>
+  <div class="item" style="text-align:center"><img src="img/logo-completo.png" alt="Logo Cuatro Valles" style="width:min(220px,60%);height:auto"></div><p class="note">${t(UI.fuente)}</p></section>`;
+}
+
+const NAVI={inicio:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',valles:'<path d="M2 20l7-12 4 6 3-4 6 10z"/>',mapa:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',rutas:'<path d="M5 21c0-6 6-5 6-10S7 6 9 3m6 18c0-3 4-4 4-8"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'};
+function render(keep){
+  document.documentElement.lang=L;
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===L));
+  $("#back").setAttribute("aria-label",t(UI.back));
+  const h=(location.hash||"#inicio").slice(1);const i=V.findIndex(v=>v.id===h);
+  let html,nav=h;
+  if(i>=0){html=valle(V[i],i);nav="valles";brand.innerHTML=`${esc(V[i].n)}<small>${t(UI.comarca)}</small>`}
+  else{brand.innerHTML=`Cuatro Valles<small>${t(UI.sub)}</small>`;
+   html={valles,rutas,mapa,info}[h]?{valles,rutas,mapa,info}[h]():home();if(!["valles","rutas","mapa","info"].includes(h))nav="inicio"}
+  topbar.classList.toggle("sub",i>=0);
+  main.innerHTML=`<div class="view">${html}</div>`;
+  $("#nav").innerHTML=`<div>${Object.keys(NAVI).map(k=>`<a href="#${k}" class="${k===nav?"on":""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${NAVI[k]}</svg>${t(UI.nav[k])}</a>`).join("")}</div>`;
+  if(!keep)window.scrollTo(0,0);
+  initCar();
+}
+
+main.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");if(g){tabSel="ver";location.hash=g.dataset.go;return}
+  const tb=e.target.closest("[data-tab]");if(tb){tabSel=tb.dataset.tab;const v=V.find(x=>x.id===location.hash.slice(1));document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b===tb));$("#panel").innerHTML=panel(v);return}
+  const f=e.target.closest("[data-rf]");if(f){rf=f.dataset.rf;document.querySelectorAll("[data-rf]").forEach(b=>b.setAttribute("aria-selected",b===f));$("#rlist").innerHTML=rlist();return}
+  const p=e.target.closest("[data-p]");if(p&&!moved){mSel=+p.dataset.p;render(true);return}
+  const z=e.target.closest("[data-z]");if(z&&!moved){mFilt=mFilt===z.dataset.z?null:z.dataset.z;render(true);return}
+  const mf=e.target.closest("[data-mf]");if(mf){mFilt=mFilt===mf.dataset.mf?null:mf.dataset.mf;mSel=null;render(true);return}
+  const cn=e.target.closest("[data-car]");if(cn){goSlide(slide+ +cn.dataset.car);startCar();return}
+  const dt=e.target.closest("[data-dot]");if(dt){goSlide(+dt.dataset.dot);startCar();return}
+  const zm=e.target.closest("[data-zm]");if(zm){zoom(zm.dataset.zm==="in"?.7:1.4);return}
+  if(e.target.id==="cp"){navigator.clipboard.writeText("cuatrovalles@cuatrovalles.es").then(()=>e.target.textContent=t(UI.copiado)).catch(()=>e.target.textContent=t(UI.nocopia))}
+});
+main.addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest(".hero")&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){goSlide(slide+(e.key==="ArrowRight"?1:-1));startCar();return}const p=e.target.closest&&e.target.closest("[data-p]");if(p&&(e.key==="Enter"||e.key===" ")){e.preventDefault();mSel=+p.dataset.p;render(true)}});
+main.addEventListener("input",e=>{if(e.target.id==="rq"){rq=e.target.value;$("#rlist").innerHTML=rlist()}});
+let drag=null,moved=false;
+main.addEventListener("pointerdown",e=>{const s=e.target.closest("#msvg");if(!s)return;moved=false;drag={x:e.clientX,y:e.clientY,vb:vb.slice(),k:vb[2]/s.clientWidth}});
+window.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;if(moved){vb=[drag.vb[0]-dx*drag.k,drag.vb[1]-dy*drag.k,vb[2],vb[3]];setVB()}});
+window.addEventListener("pointerup",()=>{drag=null;setTimeout(()=>moved=false,0)});
+main.addEventListener("wheel",e=>{if(e.target.closest("#msvg")){e.preventDefault();zoom(e.deltaY<0?.85:1.18)}},{passive:false});
+document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(!b)return;L=b.dataset.lang;try{localStorage.setItem("cv-lang",L)}catch(x){}render(true)});
+$("#back").addEventListener("click",()=>{location.hash="valles"});
+window.addEventListener("hashchange",()=>render());
+render();
+}
+</script>
 </body>
 </html>
